@@ -14,17 +14,18 @@ jobs:
       uses: actions/checkout@v4
 
     - name: Setup Android NDK
+      id: setup-ndk
       uses: nttld/setup-ndk@v1
       with:
         ndk-version: r25c
 
     - name: Build with ndk-build
       run: |
-        $NDK_HOME/ndk-build NDK_PROJECT_PATH=. APP_BUILD_SCRIPT=jni/Android.mk NDK_APPLICATION_MK=jni/Application.mk
+        NDK_BIN="${{ steps.setup-ndk.outputs.ndk-path }}"
+        "$NDK_BIN/ndk-build" NDK_PROJECT_PATH=. APP_BUILD_SCRIPT=jni/Android.mk NDK_APPLICATION_MK=jni/Application.mk
 
     - name: Upload Compiled .so Artifacts
       uses: actions/upload-artifact@v4
       with:
         name: ImprovementGangs-AML1.2
         path: libs/
-        
